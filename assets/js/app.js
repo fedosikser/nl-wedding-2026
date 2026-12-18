@@ -845,46 +845,6 @@
     openModal("shareModal");
   }
 
-  function openContactModal() {
-    const ph = DATA.photographer || {};
-    const qrTarget = ph.instagram || ph.telegram || "https://www.instagram.com/dobrolubov_d/";
-    try {
-      $("vcardQrContainer").innerHTML = window.GalleryQR.renderSVG(qrTarget, 164);
-    } catch (_) {}
-    openModal("contactModal");
-  }
-
-  function downloadPhotographerVcard() {
-    const ph = DATA.photographer || {};
-    const name = ph.name || "TWO DOBROLUBOVS PRDCTION";
-    const phone = ph.phone || "+375299221900";
-    const ig = ph.instagram || "https://www.instagram.com/dobrolubov_d/";
-    const tg = ph.telegram || "https://t.me/Dobrolubov_d";
-    const vk = ph.vkontakte || "https://vk.com/dobrolubov_d";
-
-    const vcf = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      `FN:${name}`,
-      `ORG:${name}`,
-      `TEL;TYPE=CELL:${phone}`,
-      `URL:${ig}`,
-      `NOTE:Telegram: ${tg} | VK: ${vk}`,
-      "END:VCARD"
-    ].join("\r\n");
-
-    const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "TWO-DOBROLUBOVS-PRDCTION.vcf";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 15000);
-    showToast("Контакт сохранён (.vcf)");
-  }
-
   // =========================================================
   // 10. DEEP LINKS (?fav=... AND #photo-N / #person-pX)
   // =========================================================
@@ -1139,12 +1099,6 @@
     $("btnOpenShare").addEventListener("click", openContextualShare);
     $("mobShareBtn").addEventListener("click", openContextualShare);
 
-    [$("brandContactBtn"), $("btnOpenContact"), $("mobContactBtn"), $("footerContactBtn")]
-      .filter(Boolean)
-      .forEach((b) => {
-        b.addEventListener("click", openContactModal);
-      });
-
     // Face Filter panel controls
     $("btnExpandFaces").addEventListener("click", () => {
       state.facesExpanded = !state.facesExpanded;
@@ -1263,8 +1217,6 @@
       }
       showToast("Ссылка скопирована");
     });
-
-    $("btnDownloadVcard").addEventListener("click", downloadPhotographerVcard);
 
     // Global keyboard shortcuts
     window.addEventListener("keydown", (e) => {
